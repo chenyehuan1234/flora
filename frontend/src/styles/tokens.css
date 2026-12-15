@@ -1,0 +1,49 @@
+:root {
+  color-scheme: dark;
+  --paper: #0b0d10;
+  --panel: #12151b;
+  --surface: #181c24;
+  --line: #222732;
+  --ink: #f1edf4;
+  --muted: #aaa3b3;
+  --faint: #898796;
+  --accent: #c39bdf;
+  --onaccent: #23172b;
+  --title: #f8effd;
+  --green: #86b7a7;
+  --warning: #e2ba82;
+  --error: #e9949e;
+  --running: #8db5dc;
+  --second: #d98dac;
+  --sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --mono: "JetBrains Mono Variable", "JetBrains Mono", monospace;
+  --display: "Newsreader Variable", Georgia, serif;
+  --side: 90px;
+  --bar: 40px;
+  --gutter: clamp(28px, 5vw, 94px);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #faf8fa;
+  --panel: #f4f0f5;
+  --surface: #eee9f0;
+  --line: #dfd8e1;
+  --ink: #302039;
+  --title: #302039;
+  --muted: #73657c;
+  --faint: #7b7082;
+  --accent: #8553a6;
+  --onaccent: #faf8fa;
+  --green: #547a6d;
+  --warning: #995d16;
+  --error: #a63453;
+  --running: #486f9a;
+  --second: #bd6388;
+}
+
+/* Preserve Flora's Latin lettering and tabular numerals, but use available
+   platform CJK fonts for Chinese rather than requiring a network font. */
+:root[lang="zh-CN"] {
+  --sans: "Inter Variable", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --display: "Newsreader Variable", "Songti SC", "Noto Serif CJK SC", "Microsoft YaHei", Georgia, serif;
+}

@@ -1,0 +1,52 @@
+name: Iris 01
+dataset: digits
+model:
+  provider: native
+  name: PetalNet
+  code: ''
+  pretrained: false
+  freeze_backbone: false
+  lora_rank: 0
+  classes: null
+augment:
+  size: 28
+  channels: 1
+  normalize: true
+  mean:
+  - 0.5
+  std:
+  - 0.5
+  rand_augment: false
+  flip: false
+  tokenizer: byte
+  length: 64
+  hook: ''
+input_shape: null
+loss: cross_entropy
+optimizer: adamw
+scheduler: cosine
+lr: 0.003
+weight_decay: 0.001
+epochs: 4
+batch_size: 64
+workers: 0
+seed: 42
+deterministic: true
+amp: 'off'
+accumulate: 1
+clip: 1.0
+compile: false
+ema: 0.0
+best_k: 1
+checkpoint_steps: 100
+patience: 0
+backend:
+  kind: local
+  device: auto
+  gpu: T4
+  timeout: 3600
+  hourly_rate: null
+  ssh_host: ''
+  ssh_port: 22
+  ssh_user: ''
+  ssh_python: python3

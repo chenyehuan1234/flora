@@ -1,0 +1,4 @@
+name: MNIST · train
+provider: torchvision
+location: MNIST
+split: train

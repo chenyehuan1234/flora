@@ -1,0 +1,4485 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Flora Workstation",
+    "version": "0.4.0"
+  },
+  "paths": {
+    "/api/session": {
+      "get": {
+        "summary": "Session",
+        "operationId": "session_api_session_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/datasets": {
+      "get": {
+        "summary": "Datasets",
+        "operationId": "datasets_api_datasets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Entry"
+                  },
+                  "type": "array",
+                  "title": "Response Datasets Api Datasets Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/system": {
+      "get": {
+        "summary": "System",
+        "operationId": "system_api_system_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Host"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/jobs": {
+      "post": {
+        "summary": "Submit Job",
+        "operationId": "submit_job_api_jobs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LaunchJob"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobState"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/jobs/{jid}": {
+      "get": {
+        "summary": "Job",
+        "operationId": "job_api_jobs__jid__get",
+        "parameters": [
+          {
+            "name": "jid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Jid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobState"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/presets": {
+      "get": {
+        "summary": "Presets",
+        "operationId": "presets_api_presets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Preset"
+                  },
+                  "type": "array",
+                  "title": "Response Presets Api Presets Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Preset",
+        "operationId": "preset_api_presets_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Preset"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Preset"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/validate": {
+      "post": {
+        "summary": "Validate",
+        "operationId": "validate_api_validate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunConfig"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunConfig"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/imports": {
+      "get": {
+        "summary": "Imports",
+        "operationId": "imports_api_imports_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ImportState"
+                  },
+                  "type": "array",
+                  "title": "Response Imports Api Imports Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/jobs/{jid}/cancel": {
+      "post": {
+        "summary": "Cancel",
+        "operationId": "cancel_api_jobs__jid__cancel_post",
+        "parameters": [
+          {
+            "name": "jid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Jid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobState"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/system/workers/{rid}/stop": {
+      "post": {
+        "summary": "Stop",
+        "operationId": "stop_api_system_workers__rid__stop_post",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProcessIdentity"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunSummary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training-queue": {
+      "get": {
+        "summary": "Training Queue",
+        "operationId": "training_queue_api_training_queue_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/QueueEntry"
+                  },
+                  "type": "array",
+                  "title": "Response Training Queue Api Training Queue Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training-queue/{rid}/remove": {
+      "post": {
+        "summary": "Remove Waiting Run",
+        "operationId": "remove_waiting_run_api_training_queue__rid__remove_post",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/QueueEntry"
+                  },
+                  "title": "Response Remove Waiting Run Api Training Queue  Rid  Remove Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs": {
+      "get": {
+        "summary": "Runs",
+        "operationId": "runs_api_runs_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RunSummary"
+                  },
+                  "type": "array",
+                  "title": "Response Runs Api Runs Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Start",
+        "operationId": "start_api_runs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Start"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunSummary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{rid}": {
+      "get": {
+        "summary": "Run",
+        "operationId": "run_api_runs__rid__get",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{rid}/metrics": {
+      "get": {
+        "summary": "Metrics",
+        "operationId": "metrics_api_runs__rid__metrics_get",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Metric"
+                  },
+                  "title": "Response Metrics Api Runs  Rid  Metrics Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{rid}/metrics.csv": {
+      "get": {
+        "summary": "Metric Csv",
+        "operationId": "metric_csv_api_runs__rid__metrics_csv_get",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{rid}/logs": {
+      "get": {
+        "summary": "Logs",
+        "operationId": "logs_api_runs__rid__logs_get",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Cursor"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10000,
+              "minimum": 1,
+              "default": 2000,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{rid}/file/{name}": {
+      "get": {
+        "summary": "Download",
+        "operationId": "download_api_runs__rid__file__name__get",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "config.yaml",
+                "model.py",
+                "dataset_hook.py",
+                "engine-source.zip",
+                "metrics.jsonl",
+                "train.log",
+                "split.json",
+                "dataset.json",
+                "environment.json",
+                "resume-environment.json",
+                "provider.json",
+                "snapshot.json"
+              ],
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{rid}/qualitative/{name}": {
+      "get": {
+        "summary": "Qualitative",
+        "operationId": "qualitative_api_runs__rid__qualitative__name__get",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Qualitative"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{rid}/{action}": {
+      "post": {
+        "summary": "Control",
+        "operationId": "control_api_runs__rid___action__post",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "action",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "pause",
+                "resume",
+                "kill"
+              ],
+              "type": "string",
+              "title": "Action"
+            }
+          },
+          {
+            "name": "confirm",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Confirm"
+            }
+          },
+          {
+            "name": "trust",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Trust"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{rid}/evaluation/{name}": {
+      "get": {
+        "summary": "Confusion",
+        "operationId": "confusion_api_runs__rid__evaluation__name__get",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/weights": {
+      "get": {
+        "summary": "Weights",
+        "operationId": "weights_api_weights_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Weight"
+                  },
+                  "type": "array",
+                  "title": "Response Weights Api Weights Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/weights/{rid}/{name}": {
+      "get": {
+        "summary": "Download",
+        "operationId": "download_api_weights__rid___name__get",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^(last\\.pt|best-[0-9]+\\.safetensors|export-(last|best-[0-9]+)\\.safetensors)$",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Annotate",
+        "operationId": "annotate_api_weights__rid___name__post",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^(last\\.pt|best-[0-9]+\\.safetensors|export-(last|best-[0-9]+)\\.safetensors)$",
+              "title": "Name"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Annotation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Annotation"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/weights/{rid}/export/{name}": {
+      "get": {
+        "summary": "Exported",
+        "operationId": "exported_api_weights__rid__export__name__get",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^export-(last|best-[0-9]+)\\.(onnx|ts|safetensors)$",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/weights/{rid}/{name}/evaluation": {
+      "get": {
+        "summary": "Saved Evaluation",
+        "operationId": "saved_evaluation_api_weights__rid___name__evaluation_get",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^(last\\.pt|best-[0-9]+\\.safetensors|export-(last|best-[0-9]+)\\.safetensors)$",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Evaluation"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Saved Evaluation Api Weights  Rid   Name  Evaluation Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/system/update": {
+      "get": {
+        "summary": "Status",
+        "operationId": "status_api_system_update_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/system/update/check": {
+      "post": {
+        "summary": "Check",
+        "operationId": "check_api_system_update_check_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/system/update/install": {
+      "post": {
+        "summary": "Install",
+        "operationId": "install_api_system_update_install_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateApproval"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateStatus"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sweeps": {
+      "get": {
+        "summary": "List Sweeps",
+        "operationId": "list_sweeps_api_sweeps_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Sweep"
+                  },
+                  "type": "array",
+                  "title": "Response List Sweeps Api Sweeps Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Submit",
+        "operationId": "submit_api_sweeps_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SweepRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sweep"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sweeps/{sid}/stop": {
+      "post": {
+        "summary": "Stop",
+        "operationId": "stop_api_sweeps__sid__stop_post",
+        "parameters": [
+          {
+            "name": "sid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Sid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sweep"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Annotation": {
+        "properties": {
+          "star": {
+            "type": "boolean",
+            "title": "Star",
+            "default": false
+          },
+          "archived": {
+            "type": "boolean",
+            "title": "Archived",
+            "default": false
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Note",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Annotation"
+      },
+      "Augment": {
+        "properties": {
+          "size": {
+            "type": "integer",
+            "maximum": 2048.0,
+            "minimum": 4.0,
+            "title": "Size",
+            "default": 28
+          },
+          "channels": {
+            "type": "integer",
+            "enum": [
+              1,
+              3
+            ],
+            "title": "Channels",
+            "default": 1
+          },
+          "normalize": {
+            "type": "boolean",
+            "title": "Normalize",
+            "default": true
+          },
+          "mean": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "minItems": 1,
+            "title": "Mean"
+          },
+          "std": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "minItems": 1,
+            "title": "Std"
+          },
+          "rand_augment": {
+            "type": "boolean",
+            "title": "Rand Augment",
+            "default": false
+          },
+          "flip": {
+            "type": "boolean",
+            "title": "Flip",
+            "default": false
+          },
+          "tokenizer": {
+            "type": "string",
+            "title": "Tokenizer",
+            "default": "byte"
+          },
+          "length": {
+            "type": "integer",
+            "maximum": 4096.0,
+            "minimum": 2.0,
+            "title": "Length",
+            "default": 64
+          },
+          "hook": {
+            "type": "string",
+            "maxLength": 200000,
+            "title": "Hook",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Augment"
+      },
+      "BadCase": {
+        "properties": {
+          "sample": {
+            "type": "integer",
+            "title": "Sample"
+          },
+          "loss": {
+            "type": "number",
+            "title": "Loss"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          },
+          "expected": {
+            "type": "string",
+            "title": "Expected"
+          },
+          "prediction": {
+            "type": "string",
+            "title": "Prediction"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sample",
+          "loss",
+          "confidence",
+          "expected",
+          "prediction"
+        ],
+        "title": "BadCase"
+      },
+      "BenchRow": {
+        "properties": {
+          "batch": {
+            "type": "integer",
+            "title": "Batch"
+          },
+          "median_ms": {
+            "type": "number",
+            "title": "Median Ms"
+          },
+          "p95_ms": {
+            "type": "number",
+            "title": "P95 Ms"
+          },
+          "samples_s": {
+            "type": "number",
+            "title": "Samples S"
+          },
+          "peak_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Peak Bytes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "batch",
+          "median_ms",
+          "p95_ms",
+          "samples_s"
+        ],
+        "title": "BenchRow"
+      },
+      "Benchmark": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "title": "Device"
+          },
+          "warmup": {
+            "type": "integer",
+            "title": "Warmup"
+          },
+          "iterations": {
+            "type": "integer",
+            "title": "Iterations"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/BenchRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "warmup",
+          "iterations",
+          "rows",
+          "note"
+        ],
+        "title": "Benchmark"
+      },
+      "Catalog": {
+        "properties": {
+          "models": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Models"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "models",
+          "total",
+          "provider"
+        ],
+        "title": "Catalog"
+      },
+      "Compute": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "local",
+              "modal",
+              "ssh"
+            ],
+            "title": "Kind",
+            "default": "local"
+          },
+          "device": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "cpu",
+              "cuda",
+              "mps"
+            ],
+            "title": "Device",
+            "default": "auto"
+          },
+          "gpu": {
+            "type": "string",
+            "enum": [
+              "T4",
+              "L4",
+              "A10G",
+              "A100",
+              "H100"
+            ],
+            "title": "Gpu",
+            "default": "T4"
+          },
+          "timeout": {
+            "type": "integer",
+            "maximum": 86400.0,
+            "minimum": 60.0,
+            "title": "Timeout",
+            "default": 3600
+          },
+          "hourly_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hourly Rate"
+          },
+          "ssh_host": {
+            "type": "string",
+            "maxLength": 253,
+            "pattern": "^[a-zA-Z0-9.:-]*$",
+            "title": "Ssh Host",
+            "default": ""
+          },
+          "ssh_port": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 1.0,
+            "title": "Ssh Port",
+            "default": 22
+          },
+          "ssh_user": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[a-zA-Z0-9._-]*$",
+            "title": "Ssh User",
+            "default": ""
+          },
+          "ssh_python": {
+            "type": "string",
+            "maxLength": 512,
+            "pattern": "^[/a-zA-Z0-9_][a-zA-Z0-9_./+-]*$",
+            "title": "Ssh Python",
+            "default": "python3"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Compute"
+      },
+      "Disk": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "free": {
+            "type": "integer",
+            "title": "Free"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "warning": {
+            "type": "boolean",
+            "title": "Warning"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "free",
+          "total",
+          "warning"
+        ],
+        "title": "Disk"
+      },
+      "Embedding": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          },
+          "points": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array",
+              "maxItems": 4,
+              "minItems": 4
+            },
+            "type": "array",
+            "title": "Points"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "method",
+          "note",
+          "points",
+          "total"
+        ],
+        "title": "Embedding"
+      },
+      "Entry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "classes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Classes"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "image",
+              "text",
+              "tabular",
+              "segmentation"
+            ],
+            "title": "Kind"
+          },
+          "splits": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Splits"
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          },
+          "features": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Features"
+          },
+          "stats": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Stats"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "version",
+          "count",
+          "classes",
+          "kind",
+          "splits",
+          "source"
+        ],
+        "title": "Entry"
+      },
+      "Evaluation": {
+        "properties": {
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "accuracy": {
+            "type": "number",
+            "title": "Accuracy"
+          },
+          "loss": {
+            "type": "number",
+            "title": "Loss"
+          },
+          "f1": {
+            "type": "number",
+            "title": "F1"
+          },
+          "miou": {
+            "type": "number",
+            "title": "Miou"
+          },
+          "confusion": {
+            "items": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Confusion"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Labels"
+          },
+          "roc": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Roc"
+          },
+          "pr": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Pr"
+          },
+          "auroc": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Auroc"
+          },
+          "average_precision": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Precision"
+          },
+          "highest_loss": {
+            "items": {
+              "$ref": "#/components/schemas/BadCase"
+            },
+            "type": "array",
+            "title": "Highest Loss"
+          },
+          "confident_errors": {
+            "items": {
+              "$ref": "#/components/schemas/BadCase"
+            },
+            "type": "array",
+            "title": "Confident Errors"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          },
+          "matrix_file": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matrix File"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "count",
+          "accuracy",
+          "loss",
+          "f1",
+          "miou",
+          "confusion",
+          "labels",
+          "roc",
+          "pr",
+          "auroc",
+          "average_precision",
+          "highest_loss",
+          "confident_errors",
+          "note"
+        ],
+        "title": "Evaluation"
+      },
+      "Example": {
+        "properties": {
+          "image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "truth": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Truth"
+          },
+          "prediction": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prediction"
+          },
+          "truth_mask": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Truth Mask"
+          },
+          "prediction_mask": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prediction Mask"
+          },
+          "generated": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generated"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Example"
+      },
+      "ExportResult": {
+        "properties": {
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "bytes": {
+            "type": "integer",
+            "title": "Bytes"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "format": {
+            "type": "string",
+            "title": "Format"
+          },
+          "max_diff": {
+            "type": "number",
+            "title": "Max Diff"
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified"
+          },
+          "checked_batches": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Checked Batches"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "filename",
+          "sha256",
+          "bytes",
+          "source",
+          "format",
+          "max_diff",
+          "verified",
+          "checked_batches",
+          "note"
+        ],
+        "title": "ExportResult"
+      },
+      "Failure": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "traceback": {
+            "type": "string",
+            "title": "Traceback"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "message",
+          "traceback"
+        ],
+        "title": "Failure"
+      },
+      "GPU": {
+        "properties": {
+          "index": {
+            "type": "integer",
+            "title": "Index"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "memory": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Memory"
+          },
+          "capacity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capacity"
+          },
+          "load": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Load"
+          },
+          "temperature": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature"
+          },
+          "watts": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Watts"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit"
+          },
+          "fan": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fan"
+          },
+          "rx": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rx"
+          },
+          "tx": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tx"
+          },
+          "processes": {
+            "items": {
+              "$ref": "#/components/schemas/GpuProcess"
+            },
+            "type": "array",
+            "title": "Processes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "index",
+          "name"
+        ],
+        "title": "GPU"
+      },
+      "GpuProcess": {
+        "properties": {
+          "pid": {
+            "type": "integer",
+            "title": "Pid"
+          },
+          "command": {
+            "type": "string",
+            "title": "Command"
+          },
+          "memory": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Memory"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "pid",
+          "command"
+        ],
+        "title": "GpuProcess"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Host": {
+        "properties": {
+          "timestamp": {
+            "type": "number",
+            "title": "Timestamp"
+          },
+          "cpu": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Cpu"
+          },
+          "memory": {
+            "type": "number",
+            "title": "Memory"
+          },
+          "memory_used": {
+            "type": "integer",
+            "title": "Memory Used"
+          },
+          "memory_total": {
+            "type": "integer",
+            "title": "Memory Total"
+          },
+          "swap": {
+            "type": "number",
+            "title": "Swap"
+          },
+          "swap_used": {
+            "type": "integer",
+            "title": "Swap Used"
+          },
+          "swap_total": {
+            "type": "integer",
+            "title": "Swap Total"
+          },
+          "down": {
+            "type": "number",
+            "title": "Down"
+          },
+          "up": {
+            "type": "number",
+            "title": "Up"
+          },
+          "iops": {
+            "type": "number",
+            "title": "Iops"
+          },
+          "disk": {
+            "items": {
+              "$ref": "#/components/schemas/Disk"
+            },
+            "type": "array",
+            "title": "Disk"
+          },
+          "workers": {
+            "items": {
+              "$ref": "#/components/schemas/Worker"
+            },
+            "type": "array",
+            "title": "Workers"
+          },
+          "gpus": {
+            "items": {
+              "$ref": "#/components/schemas/GPU"
+            },
+            "type": "array",
+            "title": "Gpus"
+          },
+          "running": {
+            "type": "integer",
+            "title": "Running"
+          },
+          "queued": {
+            "type": "integer",
+            "title": "Queued"
+          },
+          "diagnosis": {
+            "type": "string",
+            "title": "Diagnosis"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "timestamp",
+          "cpu",
+          "memory",
+          "memory_used",
+          "memory_total",
+          "swap",
+          "swap_used",
+          "swap_total",
+          "down",
+          "up",
+          "iops",
+          "disk",
+          "workers",
+          "gpus",
+          "running",
+          "queued",
+          "diagnosis"
+        ],
+        "title": "Host"
+      },
+      "ImportState": {
+        "properties": {
+          "job": {
+            "$ref": "#/components/schemas/JobState"
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "job",
+          "source"
+        ],
+        "title": "ImportState"
+      },
+      "JobState": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+            "title": "Id"
+          },
+          "state": {
+            "$ref": "#/components/schemas/ProcessState"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "progress": {
+            "$ref": "#/components/schemas/Progress"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Entry"
+              },
+              {
+                "$ref": "#/components/schemas/Preview"
+              },
+              {
+                "$ref": "#/components/schemas/Report"
+              },
+              {
+                "$ref": "#/components/schemas/Catalog"
+              },
+              {
+                "$ref": "#/components/schemas/Embedding"
+              },
+              {
+                "$ref": "#/components/schemas/Prediction"
+              },
+              {
+                "$ref": "#/components/schemas/Evaluation"
+              },
+              {
+                "$ref": "#/components/schemas/RemotePlan"
+              },
+              {
+                "$ref": "#/components/schemas/ExportResult"
+              },
+              {
+                "$ref": "#/components/schemas/Benchmark"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Failure"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "state",
+          "kind",
+          "progress"
+        ],
+        "title": "JobState"
+      },
+      "LaunchJob": {
+        "properties": {
+          "task": {
+            "$ref": "#/components/schemas/Task"
+          },
+          "trust_code": {
+            "type": "boolean",
+            "title": "Trust Code",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "task"
+        ],
+        "title": "LaunchJob"
+      },
+      "Layer": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "shape": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Shape"
+          },
+          "params": {
+            "type": "integer",
+            "title": "Params"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "shape",
+          "params"
+        ],
+        "title": "Layer"
+      },
+      "LogPage": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "title": "Cursor",
+            "type": "integer"
+          },
+          "lines": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Lines",
+            "type": "array"
+          },
+          "more": {
+            "default": false,
+            "title": "More",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "cursor",
+          "lines"
+        ],
+        "title": "LogPage",
+        "type": "object"
+      },
+      "Metric": {
+        "additionalProperties": false,
+        "properties": {
+          "event": {
+            "enum": [
+              "train",
+              "val"
+            ],
+            "title": "Event",
+            "type": "string"
+          },
+          "epoch": {
+            "title": "Epoch",
+            "type": "integer"
+          },
+          "step": {
+            "title": "Step",
+            "type": "integer"
+          },
+          "total_steps": {
+            "title": "Total Steps",
+            "type": "integer"
+          },
+          "timestamp": {
+            "title": "Timestamp",
+            "type": "number"
+          },
+          "loss": {
+            "title": "Loss",
+            "type": "number"
+          },
+          "accuracy": {
+            "title": "Accuracy",
+            "type": "number"
+          },
+          "lr": {
+            "title": "Lr",
+            "type": "number"
+          },
+          "grad_norm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Grad Norm"
+          },
+          "throughput": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Throughput"
+          },
+          "f1": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "F1"
+          },
+          "miou": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Miou"
+          }
+        },
+        "required": [
+          "event",
+          "epoch",
+          "step",
+          "total_steps",
+          "timestamp",
+          "loss",
+          "accuracy",
+          "lr"
+        ],
+        "title": "Metric",
+        "type": "object"
+      },
+      "Prediction": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          },
+          "scores": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Scores"
+          },
+          "elapsed_ms": {
+            "type": "number",
+            "title": "Elapsed Ms"
+          },
+          "sample": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample"
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "heatmap": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Heatmap"
+          },
+          "overlay": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overlay"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "label",
+          "confidence",
+          "scores",
+          "elapsed_ms"
+        ],
+        "title": "Prediction"
+      },
+      "Preset": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "config": {
+            "$ref": "#/components/schemas/RunConfig"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "config"
+        ],
+        "title": "Preset"
+      },
+      "Preview": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PreviewItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "offset"
+        ],
+        "title": "Preview"
+      },
+      "PreviewItem": {
+        "properties": {
+          "index": {
+            "type": "integer",
+            "title": "Index"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "shape": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Shape"
+          },
+          "original": {
+            "type": "string",
+            "title": "Original"
+          },
+          "transformed": {
+            "type": "string",
+            "title": "Transformed"
+          },
+          "mask": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mask"
+          },
+          "minimum": {
+            "type": "number",
+            "title": "Minimum"
+          },
+          "maximum": {
+            "type": "number",
+            "title": "Maximum"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "index",
+          "label",
+          "shape",
+          "original",
+          "transformed",
+          "minimum",
+          "maximum"
+        ],
+        "title": "PreviewItem"
+      },
+      "ProcessIdentity": {
+        "properties": {
+          "pid": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Pid"
+          },
+          "created": {
+            "type": "number",
+            "title": "Created"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "pid",
+          "created"
+        ],
+        "title": "ProcessIdentity"
+      },
+      "ProcessState": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "pausing",
+              "paused",
+              "stopped",
+              "completed",
+              "failed",
+              "interrupted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "message": {
+            "default": "",
+            "title": "Message",
+            "type": "string"
+          },
+          "started": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Started"
+          },
+          "updated": {
+            "title": "Updated",
+            "type": "number"
+          },
+          "pid": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Pid"
+          },
+          "step": {
+            "default": 0,
+            "title": "Step",
+            "type": "integer"
+          },
+          "epoch": {
+            "default": 0,
+            "title": "Epoch",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "status",
+          "updated"
+        ],
+        "title": "ProcessState",
+        "type": "object"
+      },
+      "Progress": {
+        "properties": {
+          "fraction": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fraction"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Progress"
+      },
+      "Qualitative": {
+        "properties": {
+          "epoch": {
+            "type": "integer",
+            "title": "Epoch"
+          },
+          "examples": {
+            "items": {
+              "$ref": "#/components/schemas/Example"
+            },
+            "type": "array",
+            "title": "Examples"
+          },
+          "confusion": {
+            "items": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Confusion"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Labels"
+          },
+          "scores": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Scores"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "epoch",
+          "examples",
+          "confusion",
+          "labels",
+          "scores"
+        ],
+        "title": "Qualitative"
+      },
+      "QueueEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active"
+          },
+          "position": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Position"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "active"
+        ],
+        "title": "QueueEntry"
+      },
+      "Recipe": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "native",
+              "custom",
+              "timm",
+              "torchvision",
+              "transformers"
+            ],
+            "title": "Provider",
+            "default": "native"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name",
+            "default": "PetalNet"
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 200000,
+            "title": "Code",
+            "default": ""
+          },
+          "pretrained": {
+            "type": "boolean",
+            "title": "Pretrained",
+            "default": false
+          },
+          "freeze_backbone": {
+            "type": "boolean",
+            "title": "Freeze Backbone",
+            "default": false
+          },
+          "lora_rank": {
+            "type": "integer",
+            "maximum": 128.0,
+            "minimum": 0.0,
+            "title": "Lora Rank",
+            "default": 0
+          },
+          "classes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 65536.0,
+                "minimum": 2.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Classes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Recipe"
+      },
+      "RemotePlan": {
+        "properties": {
+          "backend": {
+            "type": "string",
+            "title": "Backend"
+          },
+          "destination": {
+            "type": "string",
+            "title": "Destination"
+          },
+          "memory_gpu": {
+            "type": "string",
+            "title": "Memory Gpu"
+          },
+          "duration_s": {
+            "type": "integer",
+            "title": "Duration S"
+          },
+          "hourly_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hourly Usd"
+          },
+          "estimate_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimate Usd"
+          },
+          "files": {
+            "type": "integer",
+            "title": "Files"
+          },
+          "bytes": {
+            "type": "integer",
+            "title": "Bytes"
+          },
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          },
+          "notice": {
+            "type": "string",
+            "title": "Notice"
+          },
+          "pricing_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pricing Source"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "backend",
+          "destination",
+          "memory_gpu",
+          "duration_s",
+          "hourly_usd",
+          "estimate_usd",
+          "files",
+          "bytes",
+          "scope",
+          "notice"
+        ],
+        "title": "RemotePlan"
+      },
+      "Report": {
+        "properties": {
+          "input": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Input"
+          },
+          "output": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Output"
+          },
+          "params": {
+            "type": "integer",
+            "title": "Params"
+          },
+          "trainable": {
+            "type": "integer",
+            "title": "Trainable"
+          },
+          "layers": {
+            "items": {
+              "$ref": "#/components/schemas/Layer"
+            },
+            "type": "array",
+            "title": "Layers"
+          },
+          "macs": {
+            "type": "integer",
+            "title": "Macs"
+          },
+          "flops": {
+            "type": "integer",
+            "title": "Flops"
+          },
+          "estimated_bytes": {
+            "type": "integer",
+            "title": "Estimated Bytes"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "input",
+          "output",
+          "params",
+          "trainable",
+          "layers",
+          "macs",
+          "flops",
+          "estimated_bytes",
+          "note"
+        ],
+        "title": "Report"
+      },
+      "RunConfig": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name",
+            "default": "Iris 01"
+          },
+          "dataset": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+            "title": "Dataset",
+            "default": "digits"
+          },
+          "model": {
+            "$ref": "#/components/schemas/Recipe"
+          },
+          "augment": {
+            "$ref": "#/components/schemas/Augment"
+          },
+          "input_shape": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer",
+                  "maximum": 65536.0,
+                  "minimum": 1.0
+                },
+                "type": "array",
+                "maxItems": 5,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input Shape"
+          },
+          "loss": {
+            "type": "string",
+            "enum": [
+              "cross_entropy",
+              "nll",
+              "mse",
+              "custom"
+            ],
+            "title": "Loss",
+            "default": "cross_entropy"
+          },
+          "optimizer": {
+            "type": "string",
+            "enum": [
+              "adamw",
+              "adam",
+              "sgd"
+            ],
+            "title": "Optimizer",
+            "default": "adamw"
+          },
+          "scheduler": {
+            "type": "string",
+            "enum": [
+              "cosine",
+              "step",
+              "none"
+            ],
+            "title": "Scheduler",
+            "default": "cosine"
+          },
+          "lr": {
+            "type": "number",
+            "maximum": 100.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Lr",
+            "default": 0.003
+          },
+          "weight_decay": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Weight Decay",
+            "default": 0.001
+          },
+          "epochs": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 1.0,
+            "title": "Epochs",
+            "default": 4
+          },
+          "batch_size": {
+            "type": "integer",
+            "maximum": 65536.0,
+            "minimum": 1.0,
+            "title": "Batch Size",
+            "default": 64
+          },
+          "workers": {
+            "type": "integer",
+            "maximum": 64.0,
+            "minimum": 0.0,
+            "title": "Workers",
+            "default": 0
+          },
+          "seed": {
+            "type": "integer",
+            "exclusiveMaximum": 4294967296.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "default": 42
+          },
+          "deterministic": {
+            "type": "boolean",
+            "title": "Deterministic",
+            "default": true
+          },
+          "amp": {
+            "type": "string",
+            "enum": [
+              "off",
+              "bf16",
+              "fp16"
+            ],
+            "title": "Amp",
+            "default": "off"
+          },
+          "accumulate": {
+            "type": "integer",
+            "maximum": 1024.0,
+            "minimum": 1.0,
+            "title": "Accumulate",
+            "default": 1
+          },
+          "clip": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Clip",
+            "default": 1.0
+          },
+          "compile": {
+            "type": "boolean",
+            "title": "Compile",
+            "default": false
+          },
+          "ema": {
+            "type": "number",
+            "exclusiveMaximum": 1.0,
+            "minimum": 0.0,
+            "title": "Ema",
+            "default": 0.0
+          },
+          "best_k": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Best K",
+            "default": 1
+          },
+          "checkpoint_steps": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Checkpoint Steps",
+            "default": 100
+          },
+          "patience": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Patience",
+            "default": 0
+          },
+          "backend": {
+            "$ref": "#/components/schemas/Compute"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "RunConfig"
+      },
+      "RunDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "created": {
+            "type": "number",
+            "title": "Created"
+          },
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "backend": {
+            "type": "string",
+            "title": "Backend"
+          },
+          "state": {
+            "$ref": "#/components/schemas/ProcessState"
+          },
+          "latest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Metric"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resumable": {
+            "type": "boolean",
+            "title": "Resumable",
+            "default": false
+          },
+          "history": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "History"
+          },
+          "config": {
+            "$ref": "#/components/schemas/RunConfig"
+          },
+          "snapshot": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Snapshot"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "artifacts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Artifacts"
+          },
+          "files": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "config.yaml",
+                "model.py",
+                "dataset_hook.py",
+                "engine-source.zip",
+                "metrics.jsonl",
+                "train.log",
+                "split.json",
+                "dataset.json",
+                "environment.json",
+                "resume-environment.json",
+                "provider.json",
+                "snapshot.json"
+              ]
+            },
+            "type": "array",
+            "title": "Files"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "created",
+          "dataset",
+          "model",
+          "backend",
+          "state",
+          "config",
+          "snapshot",
+          "code",
+          "artifacts",
+          "files"
+        ],
+        "title": "RunDetail"
+      },
+      "RunSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "created": {
+            "type": "number",
+            "title": "Created"
+          },
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "backend": {
+            "type": "string",
+            "title": "Backend"
+          },
+          "state": {
+            "$ref": "#/components/schemas/ProcessState"
+          },
+          "latest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Metric"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resumable": {
+            "type": "boolean",
+            "title": "Resumable",
+            "default": false
+          },
+          "history": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "History"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "created",
+          "dataset",
+          "model",
+          "backend",
+          "state"
+        ],
+        "title": "RunSummary"
+      },
+      "Session": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "title": "Token"
+          },
+          "defaults": {
+            "$ref": "#/components/schemas/RunConfig"
+          },
+          "scaffold": {
+            "type": "string",
+            "title": "Scaffold"
+          },
+          "boot_job": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Boot Job"
+          },
+          "workspace_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Workspace Key"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "token",
+          "defaults",
+          "scaffold"
+        ],
+        "title": "Session"
+      },
+      "Source": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name",
+            "default": "Digits"
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "builtin",
+              "local",
+              "huggingface",
+              "torchvision",
+              "kaggle"
+            ],
+            "title": "Provider",
+            "default": "builtin"
+          },
+          "location": {
+            "type": "string",
+            "title": "Location",
+            "default": "digits"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "default": "label"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "default": "text"
+          },
+          "image": {
+            "type": "string",
+            "title": "Image",
+            "default": "image"
+          },
+          "features": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Features"
+          },
+          "subset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subset"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision"
+          },
+          "split": {
+            "type": "string",
+            "title": "Split",
+            "default": "train"
+          },
+          "seed": {
+            "type": "integer",
+            "exclusiveMaximum": 4294967296.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "default": 42
+          },
+          "ratios": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Ratios",
+            "default": [
+              0.8,
+              0.1,
+              0.1
+            ]
+          },
+          "stratified": {
+            "type": "boolean",
+            "title": "Stratified",
+            "default": true
+          },
+          "split_column": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Split Column"
+          },
+          "split_id_column": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Split Id Column"
+          },
+          "holdout_validation": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMaximum": 1.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Holdout Validation"
+          },
+          "task": {
+            "type": "string",
+            "enum": [
+              "classification",
+              "segmentation"
+            ],
+            "title": "Task",
+            "default": "classification"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Source"
+      },
+      "Start": {
+        "properties": {
+          "config": {
+            "$ref": "#/components/schemas/RunConfig"
+          },
+          "trust_code": {
+            "type": "boolean",
+            "title": "Trust Code",
+            "default": false
+          },
+          "confirm_remote": {
+            "type": "boolean",
+            "title": "Confirm Remote",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "config"
+        ],
+        "title": "Start"
+      },
+      "Sweep": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "created": {
+            "type": "number",
+            "title": "Created"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "trials": {
+            "items": {
+              "$ref": "#/components/schemas/Trial"
+            },
+            "type": "array",
+            "title": "Trials"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "running",
+              "paused",
+              "completed",
+              "stopped",
+              "failed"
+            ],
+            "title": "Status",
+            "default": "running"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "method",
+          "created",
+          "count"
+        ],
+        "title": "Sweep"
+      },
+      "SweepRequest": {
+        "properties": {
+          "config": {
+            "$ref": "#/components/schemas/RunConfig"
+          },
+          "trust_code": {
+            "type": "boolean",
+            "title": "Trust Code",
+            "default": false
+          },
+          "confirm_remote": {
+            "type": "boolean",
+            "title": "Confirm Remote",
+            "default": false
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "grid",
+              "random",
+              "optuna"
+            ],
+            "title": "Method",
+            "default": "grid"
+          },
+          "axes": {
+            "additionalProperties": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "propertyNames": {
+              "enum": [
+                "lr",
+                "batch_size",
+                "seed",
+                "optimizer",
+                "scheduler",
+                "epochs",
+                "amp",
+                "weight_decay",
+                "ema",
+                "clip",
+                "accumulate",
+                "workers",
+                "patience"
+              ]
+            },
+            "type": "object",
+            "maxProperties": 8,
+            "minProperties": 1,
+            "title": "Axes"
+          },
+          "trials": {
+            "type": "integer",
+            "maximum": 64.0,
+            "minimum": 1.0,
+            "title": "Trials",
+            "default": 8
+          },
+          "seed": {
+            "type": "integer",
+            "exclusiveMaximum": 4294967296.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "default": 42
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "config",
+          "axes"
+        ],
+        "title": "SweepRequest"
+      },
+      "Task": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "init",
+              "preflight",
+              "preview",
+              "embedding",
+              "import",
+              "catalog",
+              "predict",
+              "evaluate",
+              "export",
+              "benchmark",
+              "remote-plan"
+            ],
+            "title": "Kind"
+          },
+          "config": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RunConfig"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Source"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "run": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run"
+          },
+          "weight": {
+            "type": "string",
+            "pattern": "^(last\\.pt|best-[0-9]+\\.safetensors|export-(last|best-[0-9]+)\\.safetensors)$",
+            "title": "Weight",
+            "default": "last.pt"
+          },
+          "sample": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample"
+          },
+          "partition": {
+            "type": "string",
+            "enum": [
+              "all",
+              "train",
+              "val",
+              "test"
+            ],
+            "title": "Partition",
+            "default": "all"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Offset",
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 32.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 8
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "native",
+              "torchvision",
+              "timm",
+              "transformers"
+            ],
+            "title": "Provider",
+            "default": "native"
+          },
+          "projection": {
+            "type": "string",
+            "enum": [
+              "pca",
+              "tsne"
+            ],
+            "title": "Projection",
+            "default": "pca"
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 128,
+            "title": "Query",
+            "default": ""
+          },
+          "kind_input": {
+            "type": "string",
+            "enum": [
+              "sample",
+              "image",
+              "text",
+              "tensor"
+            ],
+            "title": "Kind Input",
+            "default": "sample"
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 16000000,
+            "title": "Value",
+            "default": ""
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "torchscript",
+              "onnx",
+              "safetensors"
+            ],
+            "title": "Format",
+            "default": "safetensors"
+          },
+          "batches": {
+            "items": {
+              "type": "integer",
+              "maximum": 65536.0,
+              "minimum": 1.0
+            },
+            "type": "array",
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Batches"
+          },
+          "iterations": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 2.0,
+            "title": "Iterations",
+            "default": 10
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "title": "Task"
+      },
+      "Trial": {
+        "properties": {
+          "run": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+            "title": "Run"
+          },
+          "values": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "propertyNames": {
+              "enum": [
+                "lr",
+                "batch_size",
+                "seed",
+                "optimizer",
+                "scheduler",
+                "epochs",
+                "amp",
+                "weight_decay",
+                "ema",
+                "clip",
+                "accumulate",
+                "workers",
+                "patience"
+              ]
+            },
+            "type": "object",
+            "title": "Values"
+          },
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "loss": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loss"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "queued"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run",
+          "values",
+          "number"
+        ],
+        "title": "Trial"
+      },
+      "UpdateApproval": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "maxLength": 24,
+            "title": "Version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version"
+        ],
+        "title": "UpdateApproval"
+      },
+      "UpdateStatus": {
+        "properties": {
+          "current": {
+            "type": "string",
+            "title": "Current"
+          },
+          "available": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Available"
+          },
+          "supported": {
+            "type": "boolean",
+            "title": "Supported"
+          },
+          "repository": {
+            "type": "string",
+            "title": "Repository"
+          },
+          "last_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Error"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "current",
+          "supported",
+          "repository"
+        ],
+        "title": "UpdateStatus"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Weight": {
+        "properties": {
+          "run": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+            "title": "Run"
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^(last\\.pt|best-[0-9]+\\.safetensors|export-(last|best-[0-9]+)\\.safetensors)$",
+            "title": "File"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "epoch": {
+            "type": "integer",
+            "title": "Epoch"
+          },
+          "step": {
+            "type": "integer",
+            "title": "Step"
+          },
+          "loss": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loss"
+          },
+          "accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accuracy"
+          },
+          "bytes": {
+            "type": "integer",
+            "title": "Bytes"
+          },
+          "updated": {
+            "type": "number",
+            "title": "Updated"
+          },
+          "trusted_code": {
+            "type": "boolean",
+            "title": "Trusted Code"
+          },
+          "annotation": {
+            "$ref": "#/components/schemas/Annotation"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run",
+          "file",
+          "name",
+          "model",
+          "dataset",
+          "kind",
+          "version",
+          "epoch",
+          "step",
+          "bytes",
+          "updated",
+          "trusted_code",
+          "annotation"
+        ],
+        "title": "Weight"
+      },
+      "Worker": {
+        "properties": {
+          "pid": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Pid"
+          },
+          "created": {
+            "type": "number",
+            "title": "Created"
+          },
+          "run": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+            "title": "Run"
+          },
+          "command": {
+            "type": "string",
+            "title": "Command"
+          },
+          "recovered": {
+            "type": "boolean",
+            "title": "Recovered"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "pid",
+          "created",
+          "run",
+          "command",
+          "recovered",
+          "status"
+        ],
+        "title": "Worker"
+      },
+      "LogEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/Metric"
+            },
+            "title": "Metrics",
+            "type": "array"
+          },
+          "metric_cursor": {
+            "title": "Metric Cursor",
+            "type": "integer"
+          },
+          "log": {
+            "$ref": "#/components/schemas/LogPage"
+          },
+          "state": {
+            "$ref": "#/components/schemas/ProcessState"
+          },
+          "reset": {
+            "default": false,
+            "title": "Reset",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "metrics",
+          "metric_cursor",
+          "log",
+          "state"
+        ],
+        "title": "LogEvent",
+        "type": "object"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+name: Stanford IMDb · official test
+provider: local
+location: imdb-official.jsonl
+split_column: official_split
+split_id_column: review_id
+holdout_validation: 0.10
+seed: 42
+stratified: true

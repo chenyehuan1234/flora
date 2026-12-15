@@ -1,0 +1,4 @@
+name: Film reviews
+provider: huggingface
+location: cornell-movie-review-data/rotten_tomatoes
+split: train

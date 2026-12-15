@@ -1,0 +1,47 @@
+{
+  "name": "flora-workstation",
+  "private": true,
+  "version": "0.4.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "contracts": "openapi-typescript ../docs/openapi.json -o src/contracts.ts",
+    "test": "node --experimental-strip-types --test src/components/ui/telemetry.test.mts src/features/search/runFilter.test.mts src/features/search/compareRoute.test.mts src/jobs/retry.test.mts",
+    "format": "prettier --write src --ignore-path .prettierignore",
+    "check": "tsc --noEmit && npm test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.5",
+    "@fontsource-variable/jetbrains-mono": "^5.2.5",
+    "@fontsource-variable/newsreader": "^5.2.5",
+    "@monaco-editor/react": "^4.7.0",
+    "@radix-ui/react-dialog": "^1.1.0",
+    "@tanstack/react-query": "^5.72.0",
+    "@tanstack/react-virtual": "^3.13.0",
+    "diff": "^8.0.2",
+    "lucide-react": "^0.545.0",
+    "monaco-editor": "^0.52.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "uplot": "^1.6.31",
+    "yaml": "^2.8.1",
+    "zustand": "^5.0.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "openapi-typescript": "^7.8.0",
+    "prettier": "3.6.2",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.4.1"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
