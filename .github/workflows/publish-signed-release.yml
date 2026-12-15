@@ -1,0 +1,114 @@
+name: Publish signed Flora release
+on:
+  push:
+    branches: [release-assets]
+    paths: [release-request.json]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Stable version without v (for example 0.4.0)'
+        type: string
+        required: true
+      source_sha:
+        description: '40-hex release-assets commit containing the signed assets'
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: Flora-stable-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Validate input, verify signed package, publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_SOURCE: ${{ inputs.source_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == "chenyehuan1234/flora" ]]
+          git fetch --no-tags --no-recurse-submodules origin refs/heads/main:refs/remotes/origin/main \
+            refs/heads/release-assets:refs/remotes/origin/release-assets
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            [[ "$GITHUB_REF" == refs/heads/release-assets ]]
+            source="$GITHUB_SHA"
+            git show "$source:release-request.json" > "$RUNNER_TEMP/flora-request.json"
+            version="$(jq -er '.version | strings' "$RUNNER_TEMP/flora-request.json")"
+            target="$(jq -er '.target | strings' "$RUNNER_TEMP/flora-request.json")"
+          else
+            source="$INPUT_SOURCE"
+            version="$INPUT_VERSION"
+            target="$(git rev-parse refs/remotes/origin/main)"
+          fi
+          [[ "$version" =~ ^(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})$ ]]
+          [[ "$source" =~ ^[0-9a-f]{40}$ && "$target" =~ ^[0-9a-f]{40}$ ]]
+          git merge-base --is-ancestor "$source" refs/remotes/origin/release-assets
+          git merge-base --is-ancestor "$target" refs/remotes/origin/main
+          zip="Flora-dl-workstation-v$version.zip"
+          manifest=Flora-update.json
+          dest="$RUNNER_TEMP/flora"
+          mkdir -p "$dest"
+          python - "$source" "$version" "$zip" "$dest" <<'PY'
+          import base64
+          import binascii
+          import pathlib
+          import re
+          import subprocess
+          import sys
+
+          source, version, name, dest = sys.argv[1:]
+          limit = 32 * 1024 * 1024
+          encoded_limit = 4 * ((limit + 2) // 3)
+          prefix = "releases/v" + version + "/" + name + ".b64"
+
+          def git(*args):
+              return subprocess.check_output(("git", *args))
+
+          names = git("ls-tree", "-r", "-z", "--name-only", source, "--",
+                      "releases/v" + version + "/").decode().split("\0")
+          pieces = sorted(n for n in names if n.startswith(prefix + ".part"))
+          if prefix in names:
+              if pieces:
+                  sys.exit("Publish either a single base64 asset or its parts, not both")
+              pieces = [prefix]
+              per_file = encoded_limit + 1024 * 1024
+          else:
+              per_file = 1024 * 1024
+              if not 1 <= len(pieces) <= 64 or pieces != [
+                  f"{prefix}.part{i:03d}" for i in range(len(pieces))
+              ]:
+                  sys.exit("Release base64 parts must be consecutive from part000 to part063")
+          content = bytearray()
+          for piece in pieces:
+              obj = source + ":" + piece
+              if int(git("cat-file", "-s", obj)) > per_file:
+                  sys.exit("Release asset part exceeds its size limit")
+              content.extend(re.sub(rb"\s+", b"", git("show", obj)))
+              if len(content) > encoded_limit:
+                  sys.exit("Combined base64 asset exceeds its size limit")
+          try:
+              raw = base64.b64decode(content, validate=True)
+          except binascii.Error:
+              sys.exit("The release base64 is invalid")
+          if not 0 < len(raw) <= limit:
+              sys.exit("Combined decoded ZIP exceeds its size limit")
+          (pathlib.Path(dest) / name).write_bytes(raw)
+          PY
+          git show "$source:releases/v$version/$manifest" > "$dest/$manifest"
+          python -m venv "$RUNNER_TEMP/verify"
+          "$RUNNER_TEMP/verify/bin/python" -m pip install 'cryptography>=42,<100' 'httpx>=0.27,<1'
+          "$RUNNER_TEMP/verify/bin/python" tools/sign_release.py verify "$dest/$zip" "$dest/$manifest"
+          gh release create "v$version" "$dest/$zip" "$dest/$manifest" --target "$target" \
+            --title "Flora v$version" --generate-notes --latest
